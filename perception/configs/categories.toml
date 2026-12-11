@@ -1,0 +1,131 @@
+# Unified category table.
+#
+# Every dataset label is mapped to one unified name here; converters and
+# detectors only ever see the unified names. Adding a new object type = adding a
+# [category.<name>] block (and, if a dataset has it, a line in its [map.*] table).
+#
+# Per-category properties (used by detection post-processing and evaluation):
+#   yaw_symmetry_deg : a rotation by this angle looks the same (360 = front/back distinguishable)
+#   upright          : true -> object rests on a horizontal surface, only yaw matters
+#   iou_thr          : 3D IoU needed to count a detection as correct
+#   prompt           : text given to open-vocabulary detectors
+
+[category.car]
+prompt = "car"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.5
+
+[category.truck]
+prompt = "truck"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.5
+
+[category.bus]
+prompt = "bus"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.5
+
+[category.trailer]
+prompt = "trailer"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.5
+
+[category.caravan]
+prompt = "caravan"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.5
+
+[category.rail_vehicle]
+prompt = "tram"
+yaw_symmetry_deg = 180
+upright = true
+iou_thr = 0.5
+
+[category.pedestrian]
+prompt = "person"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.25
+
+[category.cyclist]          # bicycle WITH rider
+prompt = "person riding a bicycle"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.25
+
+[category.motorcyclist]     # motorcycle WITH rider
+prompt = "person riding a motorcycle"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.25
+
+[category.bicycle]          # bicycle without rider
+prompt = "bicycle"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.25
+
+[category.motorcycle]       # motorcycle without rider
+prompt = "motorcycle"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.25
+
+[category.rider]            # rider annotated separately from its vehicle
+prompt = "rider"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.25
+
+[category.portable]         # FZI: strollers, wheelchairs, scooters, ...
+prompt = "stroller"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.25
+
+[category.other_dynamic]
+prompt = "object"
+yaw_symmetry_deg = 360
+upright = true
+iou_thr = 0.25
+
+# Example of a category no current dataset contains. Detectors can already be
+# asked for it; it gets ground truth once a dataset with boxes is added.
+[category.box]
+prompt = "cardboard box"
+yaw_symmetry_deg = 90
+upright = true
+iou_thr = 0.25
+
+# ----------------------------------------------------------------- dataset label -> unified name
+
+[map.fzi-aura]
+"person" = "pedestrian"
+"rider" = "rider"
+"car" = "car"
+"truck" = "truck"
+"bus" = "bus"
+"on rails" = "rail_vehicle"
+"motorcycle" = "motorcycle"
+"bicycle" = "bicycle"
+"portable" = "portable"
+"caravan" = "caravan"
+"trailer" = "trailer"
+"dynamic" = "other_dynamic"
+"bicyclist" = "cyclist"
+"motorcyclist" = "motorcyclist"
+"portable-rider" = "rider"
+
+[map.griffin]
+# CARLA two-wheelers always carry a rider (box height ~1.8 m), so they map to *ist
+"car" = "car"
+"truck" = "truck"
+"bus" = "bus"
+"pedestrian" = "pedestrian"
+"bicycle" = "cyclist"
+"motorcycle" = "motorcyclist"

@@ -1,0 +1,34 @@
+# Default run configuration. Copy to your own file and change what you need,
+# or override single values on the command line:  stream.fps=15
+# Relative paths are relative to the perception/ folder.
+
+[source]
+type = "replay"                       # later: "camera" for a live source
+datasets = ["../data/unified/fzi-aura", "../data/unified/griffin"]
+split = "val"                         # train | val | test | all
+sequences = []                        # empty = every sequence of the split
+cameras = []                          # empty = all cameras; e.g. ["front_medium", "front"]
+only_annotated = false
+stride = 1                            # use every n-th frame
+max_frames = 0                        # 0 = no limit
+loop = false
+
+[stream]
+fps = 10.0                            # emission rate; 0 = each sequence's native rate
+speed = 1.0                           # only used when fps = 0
+realtime = true                       # false = as fast as possible (offline)
+decode_workers = 8                    # replay only: decode camera images in parallel
+queue_size = 2
+drop_policy = "drop_oldest"           # drop_oldest (real-time) | block (offline, nothing skipped)
+
+[detector]
+name = "null"                         # null | oracle | <your model>
+categories = ["car", "truck", "bus", "pedestrian", "cyclist", "motorcyclist"]
+score_thr = 0.3
+
+[detector.params]                     # passed to the detector's constructor
+
+[output]
+dir = "outputs/run"
+save_results = true
+vis_every = 0                         # draw every n-th processed frame; 0 = off
